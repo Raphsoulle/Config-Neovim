@@ -15,18 +15,41 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
--- Configuration de lazy.nvim et importation des répertoires `plugins` et `plugins.lsp`
-require("lazy").setup({ { import = "plugins" }, { import = "plugins.lsp"} }, {
-  -- vérifie automatiquement les mises à jour des plugins mais sans notifier
-  -- lualine va se charger de nous afficher un icône
+require("lazy").setup({
+  spec = {
+    { import = "plugins" },
+    { import = "plugins.lsp" },
+  },
+  defaults = {
+    lazy = false,    -- les plugins sans `lazy = true` se chargent au démarrage
+    version = false, -- toujours utiliser la dernière version (false) sauf si spécifié
+  },
+  install = {
+    colorscheme = { "tokyonight" },
+  },
   checker = {
     enabled = true,
     notify = false,
   },
-  -- thème utilisé lors de l'installation de plugins
-  install = { colorscheme = { "tokyonight" } },
-  -- désactive la pénible notification au démarrage
   change_detection = {
     notify = false,
+  },
+  ui = {
+    border = "rounded",
+    backdrop = 100,
+  },
+  performance = {
+    rtp = {
+      disabled_plugins = {
+        "gzip",
+        "matchit",
+        "matchparen",
+        "netrwPlugin",
+        "tarPlugin",
+        "tohtml",
+        "tutor",
+        "zipPlugin",
+      },
+    },
   },
 })
